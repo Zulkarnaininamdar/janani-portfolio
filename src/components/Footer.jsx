@@ -10,9 +10,16 @@ export default function Footer({ footer, contact = {}, personName }) {
     <footer className="footer">
       <div className="container">
         <div className="footer__top">
-          <p className="footer__line">
-            <RevealText stagger={0.05}>{footer.line}</RevealText>
-          </p>
+          <div>
+            <p className="footer__line">
+              <RevealText stagger={0.05}>{footer.line}</RevealText>
+            </p>
+            {footer.pillars && (
+              <Reveal delay={0.2}>
+                <p className="footer__pillars">{footer.pillars.join(' | ')}</p>
+              </Reveal>
+            )}
+          </div>
           <button
             className="footer__top-btn"
             onClick={() => scrollToTop()}

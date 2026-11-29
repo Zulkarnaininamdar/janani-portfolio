@@ -31,7 +31,7 @@ export default function Gallery({ gallery }) {
     <section id="gallery" className="section section--deep">
       <div className="container">
         <div className="gallery__head">
-          <SectionHeading index="07" eyebrow={gallery.eyebrow} heading={gallery.heading} />
+          <SectionHeading eyebrow={gallery.eyebrow} heading={gallery.heading} />
           <Reveal delay={0.1}>
             <p className="text-sand gallery__intro">
               Photographic milestones documenting Janani’s devotion to Bharatanatyam, her reverent training under her guru, and her triumphant journey through organ transplantation.

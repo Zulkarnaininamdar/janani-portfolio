@@ -25,7 +25,7 @@ function MaskLine({ children, delay, className }) {
   )
 }
 
-export default function Hero({ person, startDelay = 0 }) {
+export default function Hero({ person, brand, services = [], startDelay = 0 }) {
   const d = startDelay
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -33,8 +33,9 @@ export default function Hero({ person, startDelay = 0 }) {
   const textY = useTransform(scrollYProgress, [0, 1], [0, -40])
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
 
-  const [first, ...rest] = person.name.split(' ')
-  const marquee = [...person.roles, ...person.roles]
+  const [first, ...rest] = brand.name.split(' ')
+  const marqueeItems = services.length ? services.map((s) => s.title) : person.roles
+  const marquee = [...marqueeItems, ...marqueeItems]
 
   return (
     <>
@@ -60,7 +61,7 @@ export default function Hero({ person, startDelay = 0 }) {
           <motion.div className="hero__text" style={{ y: textY, opacity: fade }}>
             <motion.div className="hero__kicker" {...rise(d + 0.3)}>
               <span className="hero__kicker-line" />
-              <p className="eyebrow">{person.heroKicker}</p>
+              <p className="eyebrow">{brand.pillars.join(' | ')}</p>
             </motion.div>
 
             <h1 className="hero__name">
@@ -68,24 +69,24 @@ export default function Hero({ person, startDelay = 0 }) {
               <MaskLine delay={d + 0.58} className="hero__name-italic">{rest.join(' ')}</MaskLine>
             </h1>
 
-            <motion.ul className="hero__roles" {...rise(d + 0.9)}>
+            <motion.p className="hero__tagline" {...rise(d + 0.85)}>
+              {brand.tagline}
+            </motion.p>
+
+            <motion.p className="hero__person" {...rise(d + 0.95)}>
+              <span className="hero__person-with">with</span> {person.name}
+            </motion.p>
+
+            <motion.ul className="hero__roles" {...rise(d + 1.05)}>
               {person.roles.map((r) => <li key={r}>{r}</li>)}
             </motion.ul>
 
-            <motion.p className="hero__tagline" {...rise(d + 1.05)}>
-              &ldquo;{person.tagline}&rdquo;
-            </motion.p>
-
-            <motion.p className="hero__quote" {...rise(d + 1.15)}>
-              {person.heroQuote}
-            </motion.p>
-
-            <motion.div className="hero__cta" {...rise(d + 1.3)}>
-              <button className="btn btn--solid" onClick={() => scrollToSection('journey')}>
-                Her Story <ArrowRight size={16} strokeWidth={1.5} className="btn__arrow" />
+            <motion.div className="hero__cta" {...rise(d + 1.25)}>
+              <button className="btn btn--solid" onClick={() => scrollToSection('services')}>
+                Explore Services <ArrowRight size={16} strokeWidth={1.5} className="btn__arrow" />
               </button>
-              <button className="btn btn--ghost" onClick={() => scrollToSection('collaborate')}>
-                Collaborate
+              <button className="btn btn--ghost" onClick={() => scrollToSection('transplant')}>
+                Transplant Support
               </button>
             </motion.div>
           </motion.div>
@@ -111,8 +112,8 @@ export default function Hero({ person, startDelay = 0 }) {
 
         <motion.button
           className="hero__scroll"
-          onClick={() => scrollToSection('about')}
-          aria-label="Scroll to About section"
+          onClick={() => scrollToSection('services')}
+          aria-label="Scroll to services"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: d + 1.8, duration: 1 }}

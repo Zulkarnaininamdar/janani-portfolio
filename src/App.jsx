@@ -7,10 +7,15 @@ import Nav from './components/Nav'
 import ScrollProgress from './components/ui/ScrollProgress'
 import BackToTop from './components/ui/BackToTop'
 import Hero from './components/Hero'
+import Services from './components/Services'
 import About from './components/About'
-import TheArt from './components/TheArt'
-import GuruAndCraft from './components/GuruAndCraft'
 import Journey from './components/Journey'
+import Dance from './components/Dance'
+import Counselling from './components/Counselling'
+import Meditation from './components/Meditation'
+import Holistic from './components/Holistic'
+import Transplant from './components/Transplant'
+import Events from './components/Events'
 import SecondLife from './components/SecondLife'
 import Mission from './components/Mission'
 import Gallery from './components/Gallery'
@@ -52,24 +57,44 @@ function MainPage() {
         {showIntro && (
           <Intro
             key="intro"
-            name={content.person.name}
-            kicker={content.person.heroKicker}
+            name={content.brand.name}
+            kicker={`${content.person.name} · ${content.brand.tagline}`}
             onDone={finishIntro}
           />
         )}
       </AnimatePresence>
       <ScrollProgress />
-      <a href="#about" className="skip-link">Skip to content</a>
+      <a href="#services" className="skip-link">Skip to content</a>
       <Nav nav={content.nav} personName={content.person.name} startDelay={startDelay} />
       <main>
-        <Hero person={content.person} startDelay={startDelay} />
+        <Hero
+          person={content.person}
+          brand={content.brand}
+          services={content.services.items}
+          startDelay={startDelay}
+        />
+        <Services services={content.services} />
+
+        {/* 01 About Me — with her life story */}
         <About about={content.about} />
-        <TheArt art={content.art} />
-        <GuruAndCraft data={content.guruAndCraft} />
         <Journey journey={content.journey} />
+
+        {/* 02–05 Services & the Heal Your Soul programme */}
+        <Dance dance={content.dance} />
+        <Counselling counselling={content.counselling} programme={content.programme} />
+        <Meditation meditation={content.meditation} />
+        <Holistic holistic={content.holistic} />
+
+        {/* 06 Transplant support: services, lived experience, ambassador mission */}
+        <Transplant transplant={content.transplant} />
         <SecondLife data={content.secondLife} />
         <Mission mission={content.mission} />
+
+        {/* 07 Events & workshops, with the photo gallery */}
+        <Events events={content.events} />
         <Gallery gallery={content.gallery} />
+
+        {/* 08 Contact & connect */}
         <Collaborate collaborate={content.collaborate} personName={content.person.name} />
       </main>
       <Footer footer={content.footer} contact={content.collaborate.contact} personName={content.person.name} />

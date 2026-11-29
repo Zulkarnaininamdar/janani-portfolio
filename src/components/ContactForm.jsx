@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import ContactDetails from './ContactDetails'
-import SectionHeading from './ui/SectionHeading'
 import Reveal, { EASE } from './ui/Reveal'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
@@ -12,8 +11,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
  * There is no server, so sending opens the visitor's email app with the
  * message already addressed to Janani.
  */
-export default function ContactForm({ contact, personName }) {
+export default function ContactForm({ contact, personName, enquiryTypes = [] }) {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [topic, setTopic] = useState(enquiryTypes[0] || '')
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
 
@@ -34,7 +34,7 @@ export default function ContactForm({ contact, personName }) {
   const onSubmit = (e) => {
     e.preventDefault()
     if (!validate()) return
-    const subject = `Enquiry from ${form.name.trim()}`
+    const subject = `${topic ? `${topic} — ` : 'Enquiry from '}${form.name.trim()}`
     const body = `${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`
     window.location.href =
       `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
@@ -42,11 +42,7 @@ export default function ContactForm({ contact, personName }) {
   }
 
   return (
-    <div id="contact" className="block contact-x">
-      <div className="contact-x__intro">
-        <SectionHeading eyebrow="Contact" heading="Get in Touch" light small />
-      </div>
-
+    <div id="contact-form" className="contact-x">
       <div className="contact-x__grid">
         {/* Janani's details */}
         <div className="contact-x__details">
@@ -56,6 +52,26 @@ export default function ContactForm({ contact, personName }) {
         {/* Simple form */}
         <Reveal delay={0.15}>
           <form className="c-form" onSubmit={onSubmit} noValidate>
+            {enquiryTypes.length > 0 && (
+              <fieldset className="c-topics">
+                <legend className="c-topics__legend">I'm writing about</legend>
+                <div className="c-topics__list">
+                  {enquiryTypes.map((t) => (
+                    <label key={t} className={`c-topic ${topic === t ? 'is-active' : ''}`}>
+                      <input
+                        type="radio"
+                        name="cf-topic"
+                        value={t}
+                        checked={topic === t}
+                        onChange={() => setTopic(t)}
+                      />
+                      {t}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            )}
+
             <div className={`c-field ${errors.name ? 'has-error' : ''}`}>
               <input
                 id="cf-name"

@@ -12,7 +12,7 @@ export default function SecondLife({ data }) {
       <div className="container">
 
         {/* The night */}
-        <SectionHeading index="05" eyebrow={night.eyebrow} heading={night.heading} />
+        <SectionHeading eyebrow={night.eyebrow} heading={night.heading} />
         <NightProcess steps={night.steps} />
 
         {/* Resilience */}

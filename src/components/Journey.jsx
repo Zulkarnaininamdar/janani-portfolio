@@ -33,7 +33,7 @@ function HorizontalTimeline({ journey }) {
       <div className="hz__sticky">
         <motion.ol ref={trackRef} className="hz__track" style={{ x }}>
           <li className="hz__intro">
-            <SectionHeading index="04" eyebrow={journey.eyebrow} heading={journey.heading} />
+            <SectionHeading eyebrow={journey.eyebrow} heading={journey.heading} />
             <Reveal delay={0.2}>
               <p className="hz__hint">
                 <span className="hz__hint-line" />
@@ -76,7 +76,7 @@ function VerticalTimeline({ journey }) {
 
   return (
     <div className="container">
-      <SectionHeading index="04" eyebrow={journey.eyebrow} heading={journey.heading} />
+      <SectionHeading eyebrow={journey.eyebrow} heading={journey.heading} />
       <ol className="tl" ref={tlRef}>
         <span className="tl__spine" aria-hidden="true">
           <motion.span className="tl__spine-fill" style={{ scaleY: progress }} />

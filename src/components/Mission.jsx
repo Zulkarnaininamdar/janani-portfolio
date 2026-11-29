@@ -16,7 +16,7 @@ export default function Mission({ mission }) {
     <section id="mission" className="section section--dark mission">
       <div className="container">
         <div className="mission__head">
-          <SectionHeading index="06" eyebrow={mission.eyebrow} heading={mission.heading} />
+          <SectionHeading eyebrow={mission.eyebrow} heading={mission.heading} />
           <Reveal delay={0.1}>
             <p className="lead text-sand mission__intro">{mission.intro}</p>
           </Reveal>

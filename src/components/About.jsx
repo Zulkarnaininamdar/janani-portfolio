@@ -9,6 +9,11 @@ export default function About({ about }) {
     <section id="about" className="section section--light">
       <div className="container">
         <SectionHeading index="01" eyebrow={about.eyebrow} heading={about.heading} light />
+        {about.summary && (
+          <Reveal>
+            <p className="about__summary">{about.summary}</p>
+          </Reveal>
+        )}
         <ScrollText className="statement">{about.intro}</ScrollText>
 
         <div className="split split--top about block">

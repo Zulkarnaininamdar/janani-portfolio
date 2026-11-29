@@ -5,24 +5,23 @@ import Divider from './ui/Divider'
 import Reveal, { Stagger, StaggerItem, RevealText } from './ui/Reveal'
 
 export default function Collaborate({ collaborate, personName }) {
-  const { items, howWeBegin, closing, contact } = collaborate
+  const { howWeBegin, closing, contact } = collaborate
   const hasContact = Object.entries(contact).some(([k, v]) => k !== '_note' && v !== null)
 
   return (
-    <section id="collaborate" className="section section--light">
+    <section id="contact" className="section section--light">
       <div className="container">
-        <SectionHeading index="08" eyebrow={collaborate.eyebrow} heading={collaborate.heading} light />
+        <div className="contact-head">
+          <SectionHeading index="08" eyebrow={collaborate.eyebrow} heading={collaborate.heading} light />
+          <Reveal delay={0.1}>
+            <p className="lead text-plum">{collaborate.lead}</p>
+          </Reveal>
+        </div>
 
-        {/* Services */}
-        <Stagger className="services" stagger={0.1}>
-          {items.map((item, i) => (
-            <StaggerItem key={i} className="service">
-              <span className="service__n">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="service__title">{item.title}</h3>
-              <p className="service__text">{item.text}</p>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        {/* Contact form + Janani's details */}
+        {contact.email && contact.phone && (
+          <ContactForm contact={contact} personName={personName} enquiryTypes={collaborate.enquiryTypes} />
+        )}
 
         {/* How we begin */}
         <Reveal className="block begin">
@@ -43,9 +42,9 @@ export default function Collaborate({ collaborate, personName }) {
             <ArchFrame
               src={`/images/${closing.image}`}
               alt={closing.imageAlt}
-              size={460}
+              size={400}
+              shape="arch"
               light
-              caption={closing.caption}
             />
           </div>
           <div className="closing__text">
@@ -64,10 +63,8 @@ export default function Collaborate({ collaborate, personName }) {
           </div>
         </div>
 
-        {/* Contact */}
-        {contact.email && contact.phone ? (
-          <ContactForm contact={contact} personName={personName} />
-        ) : (
+        {/* Contact fallback when details are missing */}
+        {!(contact.email && contact.phone) && (
           <Reveal className="block contact">
             <p className="eyebrow contact__label">Contact</p>
             {hasContact ? (
