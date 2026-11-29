@@ -65,7 +65,7 @@ function MainPage() {
       </AnimatePresence>
       <ScrollProgress />
       <a href="#services" className="skip-link">Skip to content</a>
-      <Nav nav={content.nav} personName={content.person.name} startDelay={startDelay} />
+      <Nav nav={content.nav} personName={content.person.name} brandName={content.brand.name} startDelay={startDelay} />
       <main>
         <Hero
           person={content.person}

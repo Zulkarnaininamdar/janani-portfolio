@@ -13,7 +13,7 @@ const READING = [
   { to: '/volunteer', label: 'Volunteer Statement' }
 ]
 
-export default function Nav({ nav, personName, startDelay = 0 }) {
+export default function Nav({ nav, personName, brandName = personName, startDelay = 0 }) {
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('')
   const [scrolled, setScrolled] = useState(false)
@@ -67,7 +67,7 @@ export default function Nav({ nav, personName, startDelay = 0 }) {
     setTimeout(() => scrollToSection(id), 80)
   }
 
-  const [first, ...rest] = personName.split(' ')
+  const [first, ...rest] = brandName.split(' ')
   const activeIdx = nav.findIndex((n) => n.id === active)
 
   return (
