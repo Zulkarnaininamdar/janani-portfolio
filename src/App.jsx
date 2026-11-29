@@ -5,7 +5,7 @@ import content from './content/content.json'
 import Intro, { INTRO_DURATION } from './components/Intro'
 import Nav from './components/Nav'
 import ScrollProgress from './components/ui/ScrollProgress'
-import BackToTop from './components/ui/BackToTop'
+import FloatingDock from './components/ui/FloatingDock'
 import Hero from './components/Hero'
 import Services from './components/Services'
 import About from './components/About'
@@ -115,7 +115,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <HashRouter>
         <ScrollReset />
-        <BackToTop />
+        <FloatingDock contact={content.collaborate.contact} />
         <Routes>
           <Route path="/" element={<MainPage />} />
           <Route path="/story" element={<FullStory />} />

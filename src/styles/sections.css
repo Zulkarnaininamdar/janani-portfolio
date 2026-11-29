@@ -1808,10 +1808,7 @@
 
 /* ───────────────────────── Floating back-to-top arrow ───────────────────────── */
 .to-top {
-  position: fixed;
-  right: clamp(1rem, 2.5vw, 2rem);
-  bottom: clamp(1rem, 2.5vw, 2rem);
-  z-index: 95;
+  position: relative;
   width: 60px;
   height: 60px;
   border: 0;
@@ -1848,9 +1845,9 @@
 @media (max-width: 480px) {
   .to-top { width: 52px; height: 52px; }
 }
-/* leave room so the floating arrow never covers the last footer lines on phones */
+/* leave room so the floating dock never covers the last footer lines on phones */
 @media (max-width: 760px) {
-  .footer { padding-bottom: calc(2.5rem + 72px); }
+  .footer { padding-bottom: calc(2.5rem + 160px); }
 }
 
 /* =====================================================================
@@ -2527,4 +2524,74 @@
 @media (max-width: 520px) {
   .tx-cta__actions { width: 100%; }
   .tx-cta__actions .btn { flex: 1 1 100%; }
+}
+
+/* ───────────────────────── Floating dock: call · email · back to top ───────────────────────── */
+.dock {
+  position: fixed;
+  right: clamp(1rem, 2.5vw, 2rem);
+  bottom: clamp(1rem, 2.5vw, 2rem);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+.dock__btn {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--plum);
+  color: var(--ivory);
+  border: 1px solid rgba(201, 162, 94, 0.55);
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.6);
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+.dock__btn:hover,
+.dock__btn:focus-visible { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+.dock__btn--call { background: var(--ink); color: var(--gold); }
+/* soft pulse on the call button so it catches the eye */
+.dock__btn--call::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  animation: dock-pulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes dock-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(1.6); opacity: 0; }
+}
+/* label that slides out to the left on hover */
+.dock__label {
+  position: absolute;
+  right: calc(100% + 0.7rem);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  border: 1px solid rgba(201, 162, 94, 0.4);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.dock__btn:hover .dock__label,
+.dock__btn:focus-visible .dock__label { opacity: 1; transform: none; }
+@media (hover: none) { .dock__label { display: none; } }
+@media (max-width: 480px) {
+  .dock { gap: 0.55rem; }
+  .dock__btn { width: 46px; height: 46px; }
 }
