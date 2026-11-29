@@ -60,3 +60,9 @@ export function lockScroll(locked) {
   }
   document.body.style.overflow = frozen ? 'hidden' : ''
 }
+
+/** Scroll to the contact form and preselect an enquiry topic (e.g. "Transplant support"). */
+export function requestEnquiry(topic) {
+  if (topic) window.dispatchEvent(new CustomEvent('jp:enquiry', { detail: topic }))
+  scrollToSection('contact-form')
+}

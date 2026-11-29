@@ -1,12 +1,15 @@
 import { Link } from 'react-router-dom'
-import { Check, ArrowUpRight } from 'lucide-react'
+import { Check, ArrowUpRight, ArrowRight, Phone } from 'lucide-react'
 import SectionHeading from './ui/SectionHeading'
 import Reveal, { Stagger, StaggerItem } from './ui/Reveal'
 import Icon from './ui/Icon'
 import { CountUp } from './ui/ScrollFx'
+import { requestEnquiry } from '../lib/smooth'
 
 /** 06 — Transplant Support & Organ Donation Awareness (core service). */
-export default function Transplant({ transplant }) {
+export default function Transplant({ transplant, contact = {} }) {
+  const telHref = contact.phone ? `tel:${contact.phone.replace(/[^\d+]/g, '')}` : null
+
   return (
     <section id="transplant" className="section section--light tx">
       <div className="container">
@@ -59,6 +62,30 @@ export default function Transplant({ transplant }) {
             </Link>
           </Reveal>
         </div>
+
+        {/* Call to action */}
+        {transplant.cta && (
+          <Reveal className="block tx-cta">
+            <div className="tx-cta__text">
+              <h3 className="tx-cta__heading">{transplant.cta.heading}</h3>
+              <p className="tx-cta__body">{transplant.cta.text}</p>
+            </div>
+            <div className="tx-cta__actions">
+              <button
+                type="button"
+                className="btn btn--solid"
+                onClick={() => requestEnquiry(transplant.cta.topic)}
+              >
+                {transplant.cta.button} <ArrowRight size={16} strokeWidth={1.5} className="btn__arrow" />
+              </button>
+              {telHref && (
+                <a className="btn btn--ghost tx-cta__call" href={telHref}>
+                  <Phone size={15} strokeWidth={1.75} /> {contact.phone}
+                </a>
+              )}
+            </div>
+          </Reveal>
+        )}
 
         <Reveal>
           <p className="tx__disclaimer">{transplant.disclaimer}</p>

@@ -86,7 +86,7 @@ function MainPage() {
         <Holistic holistic={content.holistic} />
 
         {/* 06 Transplant support: services, lived experience, ambassador mission */}
-        <Transplant transplant={content.transplant} />
+        <Transplant transplant={content.transplant} contact={content.collaborate.contact} />
         <SecondLife data={content.secondLife} />
         <Mission mission={content.mission} />
 

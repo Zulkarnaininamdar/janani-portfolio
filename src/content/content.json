@@ -681,7 +681,13 @@
         }
       ]
     },
-    "disclaimer": "Transplant support offered here is coordination, guidance and emotional support. Medical decisions always rest with the patient's doctors and hospital transplant team."
+    "disclaimer": "Transplant support offered here is coordination, guidance and emotional support. Medical decisions always rest with the patient's doctors and hospital transplant team.",
+    "cta": {
+      "heading": "Need transplant support or guidance?",
+      "text": "Reach out to Janani for transplant coordination, hospital liaison, patient guidance or an organ donation awareness program.",
+      "button": "Contact & Connect",
+      "topic": "Transplant support"
+    }
   },
   "events": {
     "eyebrow": "Events & Workshops",

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import ContactDetails from './ContactDetails'
@@ -16,6 +16,13 @@ export default function ContactForm({ contact, personName, enquiryTypes = [] }) 
   const [topic, setTopic] = useState(enquiryTypes[0] || '')
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
+
+  // A call-to-action elsewhere on the page can preselect the enquiry topic.
+  useEffect(() => {
+    const onEnquiry = (e) => { if (enquiryTypes.includes(e.detail)) setTopic(e.detail) }
+    window.addEventListener('jp:enquiry', onEnquiry)
+    return () => window.removeEventListener('jp:enquiry', onEnquiry)
+  }, [enquiryTypes])
 
   const update = (field) => (e) => {
     setForm((f) => ({ ...f, [field]: e.target.value }))

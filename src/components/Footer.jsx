@@ -33,11 +33,11 @@ export default function Footer({ footer, contact = {}, personName }) {
         <div className="footer__main">
           <Reveal className="footer__logo-wrap">
             <img
-              className="footer__logo"
-              src="/images/brand/logo-full.jpg"
-              alt="Heal Your Soul — Mind, Body, Soul Wellness"
-              width="1000"
-              height="500"
+              className="footer__logo footer__logo--stacked"
+              src="/images/brand/logo-stacked.jpg"
+              alt="Heal Your Soul logo"
+              width="934"
+              height="905"
               loading="lazy"
             />
           </Reveal>
