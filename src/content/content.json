@@ -1,8 +1,8 @@
 {
   "_readme": "Single source of truth for every word on the site. The React app must import this file and render from it. Do not hard-code copy in components. Fields with value null are placeholders: render nothing or a tasteful 'coming soon' state, never invent a value.",
   "site": {
-    "title": "Heal Your Soul | Janani Pradhaban — Dance, Emotional Wellbeing, Meditation & Transplant Support",
-    "description": "Heal Your Soul with Janani Pradhaban: transplant coordination and patient guidance, organ donation awareness, counselling and emotional support, meditation, holistic living and Bharatanatyam programmes for all age groups.",
+    "title": "Heal Your Soul | Janani Pradhaban – Dance & Transplant Support",
+    "description": "Transplant guidance, emotional support, meditation and Bharatanatyam with Janani Pradhaban, dancer, liver transplant recipient and organ donation advocate.",
     "language": "en-IN"
   },
   "person": {
