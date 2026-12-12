@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom'
 import { MotionConfig, AnimatePresence } from 'framer-motion'
 import content from './content/content.json'
@@ -25,6 +25,8 @@ import FullStory from './pages/FullStory'
 import AwarenessSpeech from './pages/AwarenessSpeech'
 import VolunteerStatement from './pages/VolunteerStatement'
 import { initSmoothScroll, scrollToTop } from './lib/smooth'
+
+const Admin = lazy(() => import('./pages/Admin'))
 
 // Show the opening curtain once per browser session, and never to reduced-motion visitors.
 function shouldShowIntro() {
@@ -108,6 +110,12 @@ function ScrollReset() {
   return null
 }
 
+// Floating call/email buttons are for visitors, not the admin panel.
+function VisitorDock() {
+  const { pathname } = useLocation()
+  return pathname === '/admin' ? null : <FloatingDock contact={content.collaborate.contact} />
+}
+
 export default function App() {
   useEffect(() => initSmoothScroll(), [])
 
@@ -115,12 +123,13 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <HashRouter>
         <ScrollReset />
-        <FloatingDock contact={content.collaborate.contact} />
+        <VisitorDock />
         <Routes>
           <Route path="/" element={<MainPage />} />
           <Route path="/story" element={<FullStory />} />
           <Route path="/speech" element={<AwarenessSpeech />} />
           <Route path="/volunteer" element={<VolunteerStatement />} />
+          <Route path="/admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
         </Routes>
       </HashRouter>
     </MotionConfig>

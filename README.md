@@ -1,6 +1,6 @@
 # Janani Pradhaban — Biography Portfolio Website
 
-A front-end only, dignified biography portfolio web application for **Janani Pradhaban**, Bharatanatyam dancer, teacher, liver transplant recipient, and organ-donation awareness advocate.
+A dignified biography portfolio web application for **Janani Pradhaban**, Bharatanatyam dancer, teacher, liver transplant recipient, and organ-donation awareness advocate.
 
 Built with **React 18**, **Vite**, **Framer Motion**, **React Router** (HashRouter for static hosting), and **Lucide React**.
 
@@ -64,7 +64,7 @@ In `src/content/content.json`, replace `null` with actual links or text in the `
 
 ## 🌐 Deployment Instructions
 
-Since this is a 100% static front-end website with Hash routing (`#/story`, `#/speech`, `#/volunteer`), it can be hosted on any static host.
+The website uses Hash routing (`#/story`, `#/speech`, `#/volunteer`), so it can be hosted on any static host. The inquiry admin panel needs Vercel (see below).
 
 ### Netlify
 1. Connect your repository to Netlify or drag-and-drop the `dist/` folder into Netlify Drop.
@@ -84,6 +84,18 @@ Since this is a 100% static front-end website with Hash routing (`#/story`, `#/s
    npm run build
    ```
 3. Push the contents of the `dist/` directory to your `gh-pages` branch, or configure GitHub Actions to deploy the `dist` folder.
+
+---
+
+## 📥 Inquiry Admin Panel
+
+Contact form messages are saved to a Postgres database and shown at `/admin`. This needs Vercel hosting. One-time setup in the Vercel project:
+
+1. **Storage → Create Database → Neon (Postgres)**, then connect it to this project. This adds `DATABASE_URL` automatically.
+2. **Settings → Environment Variables**: add `ADMIN_PASSWORD` (12 or more characters).
+3. **Deployments → Redeploy** the latest deployment.
+
+Tables are created automatically. Until setup is complete, the form opens the visitor's email app instead. Changing `ADMIN_PASSWORD` (and redeploying) signs everyone out.
 
 ---
 
