@@ -1,0 +1,87 @@
+/* Inquiry admin panel */
+.adm { min-height: 100vh; background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.5; }
+.adm h1, .adm h2 { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.adm p { margin: 0; color: inherit; max-width: none; }
+.adm ul { list-style: none; margin: 0; padding: 0; }
+.adm button, .adm input { font: inherit; color: inherit; }
+.adm :focus-visible { outline: 2px solid var(--plum); outline-offset: 2px; }
+.adm p.adm-muted { color: var(--text-light-muted); }
+.adm p.adm-empty { padding: 2.5rem 1.5rem; color: var(--text-light-muted); }
+.adm p.adm-error { color: var(--kumkum); font-weight: 500; }
+.adm p.adm-error--bar { padding: 0.75rem 1.5rem; background: #f6e3dc; }
+
+.adm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border: 1px solid var(--sand); border-radius: 6px; background: transparent; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.adm-btn:hover:not(:disabled) { background: var(--ivory); border-color: var(--gold); }
+.adm-btn:disabled { opacity: 0.5; cursor: default; }
+.adm .adm-btn--main { background: var(--plum); border-color: var(--plum); color: var(--ivory); }
+.adm .adm-btn--main:hover:not(:disabled) { background: var(--plum-deep); border-color: var(--plum-deep); }
+.adm .adm-btn--danger { color: var(--kumkum); }
+
+/* Sign in */
+.adm-signin { display: grid; place-items: center; padding: 1.5rem; }
+.adm-signin__form { width: min(100%, 340px); display: grid; gap: 0.75rem; }
+.adm-signin__form h1 { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.adm-signin__form label { font-weight: 500; }
+.adm-signin__form input, .adm-tools input { width: 100%; min-height: 46px; padding: 0 0.9rem; border: 1px solid #8d7c66; border-radius: 6px; background: var(--white); }
+.adm-signin__back { padding: 0.6rem 0; text-align: center; color: var(--plum); }
+
+/* Dashboard */
+.adm-bar { display: flex; align-items: center; gap: 0.6rem; padding: 0.75rem 1.5rem; background: var(--ink); color: var(--ivory); }
+.adm .adm-bar h1 { flex: 1; font-size: 1.75rem; color: var(--ivory); }
+.adm-bar .adm-btn { border-color: rgba(227, 213, 181, 0.35); }
+.adm-bar .adm-btn:hover:not(:disabled) { background: var(--ink-3); }
+.adm .adm-bar :focus-visible { outline-color: var(--gold); }
+
+.adm-body { display: grid; grid-template-columns: minmax(340px, 2fr) 3fr; align-items: start; }
+.adm-list { min-height: calc(100vh - 68px); border-right: 1px solid var(--sand); min-width: 0; }
+.adm-tools { display: grid; gap: 0.75rem; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--sand); }
+.adm-tools input::placeholder { color: var(--text-light-muted); opacity: 1; }
+.adm-filters { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+.adm-filters button { min-height: 44px; padding: 0 0.75rem; border: 0; border-radius: 6px; background: transparent; cursor: pointer; }
+.adm-filters button:hover { background: var(--ivory); }
+.adm .adm-filters button[aria-pressed='true'] { background: var(--plum); color: var(--ivory); }
+.adm-filters b { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.adm-row { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1rem; width: 100%; padding: 1rem 1.5rem; border: 0; border-bottom: 1px solid var(--sand); background: transparent; text-align: left; cursor: pointer; }
+.adm-row:hover { background: var(--ivory); }
+.adm-row[aria-current] { background: #efe4cd; }
+.adm .adm-row:focus-visible { outline-offset: -2px; }
+.adm-row > * { min-width: 0; }
+.adm-row__name { overflow-wrap: anywhere; }
+.adm-row.is-new .adm-row__name { font-weight: 600; }
+.adm-row time, .adm-row__topic, .adm-row__text { color: var(--text-light-muted); font-size: 0.9rem; }
+.adm-row time { text-align: right; }
+.adm-row__topic { align-self: center; }
+.adm-row__text { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.adm-tag { justify-self: end; padding: 0.1rem 0.6rem; border-radius: 4px; font-size: 0.85rem; font-weight: 500; }
+.adm-tag--new { background: var(--kumkum); color: var(--white); }
+.adm-tag--replied { background: #dcebd9; color: #234d25; }
+.adm-tag--closed { background: var(--sand); color: var(--ink); }
+
+.adm-pane { position: sticky; top: 0; min-width: 0; max-height: 100vh; overflow-y: auto; }
+.adm-detail { max-width: 46rem; padding: 2rem clamp(1.25rem, 4vw, 3rem); }
+.adm-detail h2 { font-size: 2.25rem; margin-bottom: 0.4rem; }
+.adm-detail__email { overflow-wrap: anywhere; font-weight: 500; }
+.adm-detail__back { display: none; }
+.adm .adm-detail__message { margin: 1.5rem 0; padding: 1.5rem 0; border-block: 1px solid var(--sand); white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.06rem; line-height: 1.7; }
+.adm-status { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; padding: 0; margin: 0 0 1.5rem; }
+.adm-status legend { font-weight: 500; margin-bottom: 0.5rem; padding: 0; }
+.adm-status label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1px solid #8d7c66; border-radius: 6px; cursor: pointer; }
+.adm-status label.is-on { background: var(--plum); border-color: var(--plum); color: var(--ivory); }
+.adm-status label:has(:focus-visible) { outline: 2px solid var(--plum); outline-offset: 2px; }
+.adm-status input { position: absolute; opacity: 0; pointer-events: none; }
+.adm-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+@media (max-width: 860px) {
+  .adm-body { grid-template-columns: minmax(0, 1fr); }
+  .adm-list { border-right: 0; min-height: 0; }
+  .adm-pane { position: static; display: none; max-height: none; }
+  .has-open .adm-list { display: none; }
+  .has-open .adm-pane { display: block; }
+  .adm-detail { padding-top: 1.25rem; }
+  .adm-detail__back { display: inline-flex; margin-bottom: 1.5rem; }
+  .adm-bar { padding-inline: 1rem; }
+  .adm-bar .adm-btn { width: 44px; padding: 0; }
+  .adm-bar .adm-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .adm-tools, .adm-row { padding-inline: 1rem; }
+}

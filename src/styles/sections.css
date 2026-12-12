@@ -1275,6 +1275,9 @@
 }
 .footer__mission { font-family: var(--font-serif); font-style: italic; font-size: 1.15rem; color: var(--gold); }
 .footer__copy { font-size: 0.78rem; color: rgba(227, 213, 181, 0.5); align-self: center; }
+.footer__credit { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line-dark); font-size: 0.85rem; text-align: center; color: rgba(227, 213, 181, 0.75); }
+.footer__credit a { display: inline-block; padding: 0.5rem 0.1rem; color: var(--gold); font-weight: 500; text-decoration: none; border-bottom: 1px solid transparent; transition: border-color var(--transition); }
+.footer__credit a:hover, .footer__credit a:focus-visible { border-bottom-color: var(--gold); }
 
 /* ───────────────────────── Intro curtain ───────────────────────── */
 .intro {

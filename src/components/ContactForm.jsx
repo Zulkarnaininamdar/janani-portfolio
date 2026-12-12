@@ -8,14 +8,15 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 /**
  * Contact block: highlighted phone + email, and a simple three-field form.
- * There is no server, so sending opens the visitor's email app with the
- * message already addressed to Janani.
+ * Messages are saved for the admin panel (/admin). If the server can't be reached,
+ * it falls back to opening the visitor's email app, so no enquiry is lost.
  */
 export default function ContactForm({ contact, personName, enquiryTypes = [] }) {
-  const [form, setForm] = useState({ name: '', email: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', message: '', website: '' })
   const [topic, setTopic] = useState(enquiryTypes[0] || '')
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  const [state, setState] = useState('') // '' | sending | saved | mailto | error
+  const [serverError, setServerError] = useState('')
 
   // A call-to-action elsewhere on the page can preselect the enquiry topic.
   useEffect(() => {
@@ -38,14 +39,35 @@ export default function ContactForm({ contact, personName, enquiryTypes = [] }) 
     return Object.keys(er).length === 0
   }
 
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault()
-    if (!validate()) return
+    if (state === 'sending' || !validate()) return
+    setState('sending')
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, topic })
+      })
+      const data = await res.json()
+      if (res.ok && data.ok) {
+        setForm({ name: '', email: '', message: '', website: '' })
+        setState('saved')
+        return
+      }
+      if (res.status === 400 || res.status === 429) {
+        setServerError(data.error)
+        setState('error')
+        return
+      }
+    } catch {
+      // server unreachable: use the email fallback below
+    }
     const subject = `${topic ? `${topic} — ` : 'Enquiry from '}${form.name.trim()}`
     const body = `${form.message.trim()}\n\n— ${form.name.trim()}\n${form.email.trim()}`
     window.location.href =
       `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setState('mailto')
   }
 
   return (
@@ -126,12 +148,24 @@ export default function ContactForm({ contact, personName, enquiryTypes = [] }) 
               {errors.message && <span id="cf-message-err" className="c-field__err">{errors.message}</span>}
             </div>
 
-            <button type="submit" className="btn btn--dark c-form__submit">
-              Send Message <ArrowUpRight size={16} strokeWidth={1.5} className="btn__arrow" />
+            {/* Spam trap: hidden from people, filled in by bots */}
+            <input
+              type="text"
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={form.website}
+              onChange={update('website')}
+              style={{ position: 'absolute', left: '-9999px' }}
+            />
+
+            <button type="submit" className="btn btn--dark c-form__submit" disabled={state === 'sending'}>
+              {state === 'sending' ? 'Sending…' : 'Send Message'} <ArrowUpRight size={16} strokeWidth={1.5} className="btn__arrow" />
             </button>
 
             <AnimatePresence>
-              {sent && (
+              {['saved', 'mailto', 'error'].includes(state) && (
                 <motion.p
                   className="c-form__note"
                   role="status"
@@ -140,8 +174,14 @@ export default function ContactForm({ contact, personName, enquiryTypes = [] }) 
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.5, ease: EASE }}
                 >
-                  Your email app should now open with the message ready. If it doesn’t, write to{' '}
-                  <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+                  {state === 'saved' && 'Thank you. Your message has been sent.'}
+                  {state === 'error' && serverError}
+                  {state === 'mailto' && (
+                    <>
+                      Your email app should now open with the message ready. If it doesn’t, write to{' '}
+                      <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+                    </>
+                  )}
                 </motion.p>
               )}
             </AnimatePresence>
