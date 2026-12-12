@@ -56,6 +56,11 @@ export default function Footer({ footer, contact = {}, personName }) {
           <p className="footer__mission">{footer.mission}</p>
           <p className="footer__copy">{footer.copyright}</p>
         </Reveal>
+
+        <p className="footer__credit">
+          Crafted with <span role="img" aria-label="love">💜</span> by{' '}
+          <a href="https://codlixtech.in" target="_blank" rel="noopener">Codlix Technologies</a>
+        </p>
       </div>
     </footer>
   )
